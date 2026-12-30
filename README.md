@@ -4,7 +4,7 @@ Buttock and thigh secondary motion for adult 3D characters, from a few lightweig
 
 ![No physics, a stock jiggle bone, and MomoPhys side by side](demo/video/preview.gif)
 
-[Watch the full video](demo/video/momophys_demo.mp4) (sound on: the music follows her steps and landings)
+[Watch the full video](demo/video/momophys_demo.mp4) (sound on: the music follows her steps and landings) or [the 21-second vertical cut](demo/video/momophys_short.mp4)
 
 Give it the motion of the pelvis and the two thigh bones. It returns the displacement of 114 surface points: 25 per buttock, 32 per thigh.
 
