@@ -2,6 +2,10 @@
 
 Buttock and thigh secondary motion for adult 3D characters, from a few lightweight equations. "Momo" is both peach (桃) and thigh (もも).
 
+![No physics, a stock jiggle bone, and MomoPhys side by side](demo/video/preview.gif)
+
+[Watch the full video](demo/video/momophys_demo.mp4)
+
 Give it the motion of the pelvis and the two thigh bones. It returns the displacement of 114 surface points: 25 per buttock, 32 per thigh.
 
 | File | For |
@@ -10,6 +14,7 @@ Give it the motion of the pelvis and the two thigh bones. It returns the displac
 | `godot/momo_phys.gd` | Godot 4 `SkeletonModifier3D`, tested on 4.7.2 (about 0.3 ms per frame) |
 | `momophys.js` | web games, one file, no dependencies |
 | `demo/index.html` | interactive playground |
+| `demo/character/character.glb` | rigged test character with 6 animations and 4 jiggle bones |
 
 > **Tuned by eye, for animation.** Unlike NatuPy, which inspired it, MomoPhys is *not* fitted to finite element analysis or to measurements on people.
 
@@ -43,6 +48,16 @@ for p, l, r in zip(pelvis, left, right):
 
 Call `heel_strike(side)` from an animation method track for footfalls, and `reset()` after a respawn. Large jumps in position are ignored as teleports. The rest pose must face +Z.
 
+## Test character
+
+`demo/character/character.glb` works with the Godot node as it is. `pelvis_bone` and the two thigh bones already match the defaults. The jiggle bones are `LeftGluteJiggle`, `RightGluteJiggle`, `LeftThighJiggle` and `RightThighJiggle`. Clips: Idle, Walk, Run, Jump, Squat, Twist.
+
+Settings in the video: fullness 1, shorts, softness 1.3, damping 0.7. The "stock jiggle bone" is one damped spring per region with the same base frequency and damping, but no stretch limit and no links between points. The hair sway is a simple spring, the same in all three.
+
+The video moves the mesh with all 114 points (`vertex_weights`). The Godot node currently drives one jiggle bone per region, so it shows the same timing and support but not the ripple across the skin.
+
+The scripts that built the character and the video are in `demo/character/build` (NumPy, SciPy, trimesh, rtree, Pillow, Playwright, ffmpeg).
+
 ## Settings
 
 | Setting | Range | Effect |
@@ -71,4 +86,4 @@ The constructor needs `adult=True`. Please attach it to adult characters only.
 
 ## Credit
 
-Concept, drive format and the adult confirmation follow [NatuPy](https://github.com/mino-minomushi/NatuPy) by るー (MIT). The model, code and numbers here are new. MIT license.
+Concept, drive format and the adult confirmation follow [NatuPy](https://github.com/mino-minomushi/NatuPy) by るー (MIT). The model, code and numbers here are new. The code is under the MIT license. The test character (body and hair) belongs to Myriad Games and is not covered by it.
