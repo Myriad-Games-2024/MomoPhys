@@ -4,7 +4,7 @@ Buttock and thigh secondary motion for adult 3D characters, from a few lightweig
 
 ![No physics, a stock jiggle bone, and MomoPhys side by side](demo/video/preview.gif)
 
-[Watch the full video](demo/video/momophys_demo.mp4)
+[Watch the full video](demo/video/momophys_demo.mp4) (sound on: the music follows her steps and landings)
 
 Give it the motion of the pelvis and the two thigh bones. It returns the displacement of 114 surface points: 25 per buttock, 32 per thigh.
 
@@ -55,6 +55,8 @@ Call `heel_strike(side)` from an animation method track for footfalls, and `rese
 Settings in the video: fullness 1, shorts, softness 1.3, damping 0.7. The "stock jiggle bone" is one damped spring per region with the same base frequency and damping, but no stretch limit and no links between points. The hair sway is a simple spring, the same in all three.
 
 The video moves the mesh with all 114 points (`vertex_weights`). The Godot node currently drives one jiggle bone per region, so it shows the same timing and support but not the ripple across the skin.
+
+The music, "Peach Strut", is written in `demo/video/music/peach_strut.py` with a MIDI file next to it. Rendering it again needs Myriad Games' private music kit. Drum samples: Salamander Drumkit by Alexander Holm (CC BY-SA 3.0).
 
 The scripts that built the character and the video are in `demo/character/build` (NumPy, SciPy, trimesh, rtree, Pillow, Playwright, ffmpeg).
 
