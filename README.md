@@ -78,7 +78,7 @@ Call `heel_strike(side)` from an animation method track for footfalls, and `rese
 
 `demo/character/character.glb` works with the Godot node as it is. `pelvis_bone` and the two thigh bones already match the defaults. The jiggle bones are `LeftGluteJiggle`, `RightGluteJiggle`, `LeftThighJiggle` and `RightThighJiggle`. Clips: Idle, Walk, Run, Jump, Squat, Twist.
 
-The videos were made with version 0.1 (tag `v0.1.0`); 0.2 moves differently. Settings in the video: fullness 1, shorts, softness 1.3, damping 0.7. The "stock jiggle bone" is one damped spring per region with the same base frequency and damping, but no stretch limit and no links between points. The hair sway is a simple spring, the same in all three.
+The videos were made with version 0.1 (commit `e0c8feb`); 0.2 moves differently. Settings in the video: fullness 1, shorts, softness 1.3, damping 0.7. The "stock jiggle bone" is one damped spring per region with the same base frequency and damping, but no stretch limit and no links between points. The hair sway is a simple spring, the same in all three.
 
 The video moves the mesh with all 114 points (`vertex_weights`). In Godot, `character.glb` has one jiggle bone per region, and `character_ripple.glb` shows the full ripple.
 
